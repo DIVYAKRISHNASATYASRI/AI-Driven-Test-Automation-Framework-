@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: aitest-postgres
+    environment:
+      POSTGRES_DB: aitest
+      POSTGRES_USER: aitest
+      POSTGRES_PASSWORD: aitest
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aitest -d aitest"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - aitest_pgdata:/var/lib/postgresql/data
+
+volumes:
+  aitest_pgdata:

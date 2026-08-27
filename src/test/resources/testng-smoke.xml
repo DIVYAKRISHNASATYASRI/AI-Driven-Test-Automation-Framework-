@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Smoke Suite" verbose="1">
+    <listeners>
+        <listener class-name="com.aitest.listeners.TestListener"/>
+    </listeners>
+    <test name="Smoke">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="com.aitest.tests.ui.LoginUiTest"/>
+            <class name="com.aitest.tests.api.UserApiTest"/>
+            <class name="com.aitest.tests.db.UserDbValidationTest"/>
+            <class name="com.aitest.tests.ai.AiScenarioGenerationTest"/>
+        </classes>
+    </test>
+</suite>
